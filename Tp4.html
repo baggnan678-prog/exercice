@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Formulaire d'inscription</title>
+  </head>
+  <body>
+    <header>
+      <h1>Formulaire d'état civil</h1>
+    </header>
+
+    <form action="destination.html" method="post">
+      <fieldset>
+        <legend>Informations personnelles</legend>
+
+        <p>
+          <label for="nom">Nom :</label>
+          <input type="text" id="nom" name="nom" value="Min-Ping" />
+        </p>
+        <p>
+          <label for="prenom">Prénom :</label>
+          <input type="text" id="prenom" name="prenom" value="Chinois" />
+        </p>
+
+        <p>
+          <label for="date_naissance">Date de naissance :</label>
+          <input type="date" id="date_naissance" name="date_naissance" />
+        </p>
+
+        <fieldset>
+          <legend>Lieu de naissance</legend>
+          <input
+            type="radio"
+            id="Burkina"
+            name="lieu_naissance"
+            value="Burkina"
+          />
+          <label for="Burkina">Burkina</label>
+
+          <input
+            type="radio"
+            id="etranger"
+            name="lieu_naissance"
+            value="etranger"
+          />
+          <label for="etranger">Étranger</label>
+        </fieldset>
+
+        <p>
+          <label for="adresse">Adresse postale :</label><br />
+          <textarea id="adresse" name="adresse" rows="2" cols="30"></textarea>
+        </p>
+        <p>
+          <label for="cp">Code postal :</label>
+          <input type="number" id="cp" name="code_postal" />
+        </p>
+
+        <p>
+          <label for="email">Adresse électronique :</label>
+          <input type="email" id="email" name="email" />
+        </p>
+        <p>
+          <label for="web">Page personnelle :</label>
+          <input type="url" id="web" name="url_perso" />
+        </p>
+
+        <p>
+          <label for="tel">Téléphone portable :</label>
+          <input type="text" id="tel" name="telephone" />
+        </p>
+
+        <p>
+          <label for="semestre">Semestre :</label>
+          <select id="semestre" name="semestre">
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+            <option value="S3">S3</option>
+            <option value="S4">S4</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="niveau">Niveau en HTML (0 à 10) :</label>
+          <input
+            type="range"
+            id="niveau"
+            name="niveau_html"
+            min="0"
+            max="10"
+            step="3"
+          />
+        </p>
+
+        <fieldset>
+          <legend>Connaissances</legend>
+          <input type="checkbox" id="html" name="connaissances" value="HTML" />
+          <label for="html">HTML</label>
+          <br />
+          <input type="checkbox" id="css" name="connaissances" value="CSS" />
+          <label for="css">CSS </label>
+          <br />
+          <input type="checkbox" id="js" name="connaissances" value="JS" />
+          <label for="js">JavaScript</label>
+          <br />
+          <input type="checkbox" id="php" name="connaissances" value="PHP" />
+          <label for="php">PHP</label>
+        </fieldset>
+
+        <p>
+          <input type="submit" value="Envoyer les données" />
+        </p>
+      </fieldset>
+    </form>
+
+    <footer>
+      <p>Merci de remplir tous les champs avec soin.</p>
+    </footer>
+  </body>
+</html>

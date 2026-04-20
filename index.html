@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Joyeux Anniversaire</title>
+    <style>
+      /* title sert a afficher un titre en haut dand l'onglet*/
+      /* root sert a déclarer toutes les couleur qui seront utilisé dans le code . */
+      /* pour déclarer une couleur avec root on fait 2 trait puis le nom puis 2 points puis #000000  (noir) */
+      /*Apres sa ont met un espace puis point-virgule,un petit carré vas apparaitre et tu pourra choisir la couleur*/
+      :root {
+        --rose: #ff4d6d;
+        --fond: #000000;
+        --texte: #004cff;
+      }
+      /*body permet de faire les mise en forme des éléments situer dans le body*/
+      /*par exemple pour ce site body attribut des caractéristiques aux éléments de fond mais pas a la carte contenant les informations*/
+      body {
+        /*background-color parmet de choisir le fond d'écran, apres l'avoir écrit on met ':' puis var(),puis la couleur dans les parentaise*/
+        /*au lieux d'une couleur on peut rajouter une des variables déclarer dans le root*/
+        background-color: var(--fond);
+        font-family: "Georgia", serif;
+        /*Color sert a mettre la couleur du texte*/
+        color: var(--texte);
+        /*Dans notre cas display permet de choisir le positionnement horisontalement de la carte  */
+        /*flex permet d centrer horizontalement la carte*/
+        display: flex;
+        /*Ici , justify-content permet de choisir le positionnement vertical de la carte*/
+        /*le 'center' permet de dire de centrer verticalement*/
+        justify-content: center;
+        /*align-items permet de choisir la taille de l'espace blanc de la carte*/
+        /*center permet de délimiter sa taille au centre*/
+        align-items: center;
+        /*min-height permet de saisir bcp ou peu de texte tout en s'assurant que sa occupe parfaitement bien la page*/
+        min-height: 100vh;
+        margin: 0;
+      }
+      /* ' .card ' est le nom d'une div */
+      .card {
+        background: white;
+        /*padding permet de choisir la taille de la carte*/
+        padding: 2.5rem;
+        /*border radius permet de choisir le degret d'arrondissement des angles*/
+        border-radius: 80px;
+        box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+        /*text-align pour choisir le positionement du texte dans la carte*/
+        text-align: center;
+        width: 90%;
+        /*max-width permet de choisir la taille de la largeur de la carte*/
+        max-width: 450px;
+        position: relative;
+        z-index: 10;
+      }
+      .signature {
+        font-size: 0.8rem;
+        color: #a4133c;
+        /*margin-bottom permet de choisir l'espacement entre le 'projet ...' et le reste*/
+        margin-bottom: 25px;
+        letter-spacing: 10px;
+        font-weight: bold;
+      }
+      .btn-menu {
+        background: var(--rose);
+        color: white;
+        border: none;
+        padding: 15px 15px;
+        margin: 8px;
+        border-radius: 820px;
+        /*cursor permet de choisir l'aspect du curseur au dessus de cette zone*/
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+        /*widht permer de choisir la largeur de la zone concerner */
+        width: 80%;
+      }
+      .btn-menu:hover {
+        transform: scale(1.05);
+        background: #00a8eba2;
+      }
+      /*la division hidden permet de masquer les éléments contenue dans chaque bouton*/
+      .hidden {
+        display: none;
+      }
+      .section {
+        animation: fadeIn 0.8s ease-in;
+      }
+      /*@keyframes permet de crée une animation attribuable a n'importe quel élément et fadeIn est le nom de l'animation*/
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      /*div responsable de l'animation de la roue des cadeaux*/
+      #wheel-container {
+        width: 180px;
+        height: 180px;
+        border: 6px solid var(--rose);
+        border-radius: 50%;
+        margin: 20px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+        background: #fff5f6;
+      }
+      /*div responsable de l'animation des coeurs */
+      .heart {
+        /*position permet de choisir d'ou les coeurs apparaitrons*/
+        position: fixed;
+        color: var(--rose);
+        animation: float 6s linear infinite;
+        opacity: 0.5;
+        z-index: 1;
+      }
+      @keyframes float {
+        to {
+          transform: translateY(-110vh) rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div id="home" class="section">
+        <div class="signature">PROJET SPÉCIAL : Toi ❤️ Moi</div>
+        <h1>Joyeux anniversaire</h1>
+        <p>Clique sur un bouton pour découvrir tes surprises...</p>
+        <button class="btn-menu" onclick="show('video')">
+          Ma Vidéo Cadeau 🎥
+        </button>
+        <button class="btn-menu" onclick="show('poem')">Ton Poème ✍️</button>
+        <button class="btn-menu" onclick="show('game')">
+          La Roue des Cadeaux 🎡
+        </button>
+      </div>
+
+      <div id="video" class="section hidden">
+        <h2>Une surprise pour toi 🎥</h2>
+        <p>
+          Pour éviter les erreurs de lecture, clique sur le bouton ci-dessous :
+        </p>
+        <a href="https://www.youtube.com/watch?v=SueavN7NzXY" target="_blank">
+          <button class="btn-menu" style="background: #ff0000">
+            ▶️ VOIR LA VIDÉO SUR YOUTUBE
+          </button>
+        </a>
+        <br /><br />
+        <button
+          class="btn-menu"
+          onclick="show('home')"
+          style="background: #888"
+        >
+          Retour
+        </button>
+      </div>
+
+      <div id="poem" class="section hidden">
+        <h2>Pardon et Amour ❤️</h2>
+        <p>
+          <i
+            >"Dans le silence de mes pensées, tu es ma plus belle mélodie. Je te
+            demande pardon pour mes maladresses et mes erreurs passées. Chaque
+            jour à tes côtés est une chance que je veux chérir. Tu es mon
+            présent, mon futur, et mon plus grand bonheur. Je t'aime plus que
+            les mots ne peuvent le dire."</i
+          >
+        </p>
+        <button
+          class="btn-menu"
+          onclick="show('home')"
+          style="background: #888"
+        >
+          Retour
+        </button>
+      </div>
+
+      <div id="game" class="section hidden">
+        <h2>Tente ta chance ! 🎡</h2>
+        <div id="wheel-container"><div id="wheel-inner">🎁</div></div>
+        <button id="spin-btn" class="btn-menu" onclick="spin()">
+          Tourner la roue
+        </button>
+        <p id="resultText"></p>
+        <br />
+        <button
+          class="btn-menu"
+          onclick="show('home')"
+          style="background: #888"
+        >
+          Retour
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function show(id) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.add("hidden"));
+        document.getElementById(id).classList.remove("hidden");
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+      setInterval(createHeart, 500);
+
+      let played = false;
+      const cadeaux = [
+        "Resto 🍴",
+        "Pull 👕",
+        "Nourriture 🍕",
+        "Robe 👗",
+        "5.000 FCFA 💵",
+        "Rien",
+      ];
+
+      window.spin = function () {
+        if (played) {
+          alert("Tu as déjà eu ton cadeau, ma vie ! ❤️");
+          return;
+        }
+        const wheel = document.getElementById("wheel-container");
+        const deg = Math.floor(3000 + Math.random() * 3000);
+        wheel.style.transform = `rotate(${deg}deg)`;
+        played = true;
+        setTimeout(() => {
+          const index = Math.floor(Math.random() * cadeaux.length);
+          document.getElementById("resultText").innerHTML =
+            `Gagné : <strong>${cadeaux[index]}</strong> !`;
+          document.getElementById("spin-btn").style.display = "none";
+        }, 4000);
+      };
+    </script>
+  </body>
+</html>

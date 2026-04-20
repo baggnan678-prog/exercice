@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>tp3</title>
+    <link rel="stylesheet" href="./HTML+CSS.css" />
+  </head>
+  <body>
+    <img id="Image" src="./obito.jpg" alt="Image de l'exercice" width="350px" />
+    <p id="Texte">
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis accusantium
+      porro dolor, earum mollitia nemo tenetur veniam odit quos velit. Error
+      excepturi vel magni. Ipsa dignissimos ullam deleniti facere quasi!
+    </p>
+    <h1>Carousel</h1>
+    <div id="divi">
+      <button id="pre">Précédent</button>
+      <img src="./Jujutsu Kaisen.jpg" width="350PX" id="image" />
+      <button id="sui">Suivant</button>
+    </div>
+
+    <script>
+      const imageli = [
+        "./Jujutsu Kaisen.jpg",
+        "./TOJI.png",
+        "./Spider Man.jpg",
+        "./One piece.jpg",
+        "./obito.jpg",
+      ];
+      let indexActuel = 0;
+      let minu;
+
+      function setupListeners() {
+        const image = document.getElementById("Image");
+        const texte = document.getElementById("Texte");
+
+        texte.addEventListener("click", function () {
+          texte.textContent =
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, et";
+          texte.style.fontStyle = "italic";
+        });
+        image.addEventListener("mouseover", function () {
+          image.src = "./Jujutsu Kaisen.jpg";
+        });
+        image.addEventListener("mouseout", function () {
+          image.src = "./obito.jpg";
+        });
+      }
+      function difilement() {
+        const imgr = document.getElementById("image");
+        const imgsuivante = document.getElementById("sui");
+        const imgprecedente = document.getElementById("pre");
+
+        imgsuivante.addEventListener("click", function () {
+          changerImage(1, imgr);
+          resetInactivite(); // On remet à zéro le chrono de 2s
+        });
+
+        imgprecedente.addEventListener("click", function () {
+          changerImage(-1, imgr);
+          resetInactivite(); // On remet à zéro le chrono de 2s
+        });
+      }
+
+      // Fonction utilitaire pour changer l'image
+      function changerImage(direction, elementImage) {
+        indexActuel += direction;
+
+        // Gestion de la boucle (si on dépasse la fin ou le début)
+        if (indexActuel >= imageli.length) {
+          indexActuel = 0;
+        } else if (indexActuel < 0) {
+          indexActuel = imageli.length - 1;
+        }
+
+        elementImage.src = imageli[indexActuel];
+      }
+
+      // Question 7 : Gestion de l'inactivité (2 secondes)
+      function resetInactivite() {
+        clearTimeout(minu); // Annule le précédent chrono
+        minu = setTimeout(function () {
+          const imgr = document.getElementById("image");
+          changerImage(1, imgr); // Change d'image automatiquement
+          resetInactivite(); // Relance le chrono pour l'image suivante
+        }, 2000); // 2000 millisecondes = 2 secondes
+      }
+
+      // Lancement propre des deux fonctions (ton code en bas de la photo 2)
+      window.onload = function () {
+        setupListeners();
+        difilement();
+      };
+    </script>
+  </body>
+</html>

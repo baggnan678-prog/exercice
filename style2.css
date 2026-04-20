@@ -1,0 +1,9 @@
+#di {
+  border: 2px solid #ff0000;
+  box-shadow: 0 10px 15px -3px rgb(000, 00, 255);
+}
+#for {
+  background-color: bisque;
+  border-radius: 65vh;
+  text-align: center;
+}

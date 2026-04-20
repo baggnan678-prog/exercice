@@ -1,0 +1,17 @@
+.divi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 50px;
+}
+#image {
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+img {
+  width: 300px;
+  cursor: pointer;
+}
+p {
+  cursor: pointer;
+}
